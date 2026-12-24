@@ -10,11 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
 
       # Generate SBOM using Anchore Syft
       - name: Generate SBOM
-        uses: anchore/sbom-action@v0
+        uses: anchore/sbom-action@v0.24.0
         with:
           format: cyclonedx-json
           artifact-name: sbom.json
@@ -24,7 +24,7 @@ jobs:
       # Scan the SBOM for vulnerabilities using Anchore Grype
       - name: Scan SBOM for vulnerabilities
         id: scan
-        uses: anchore/scan-action@v7
+        uses: anchore/scan-action@v7.4.0
         with:
           sbom: "${{ env.ANCHORE_SBOM_ACTION_PRIOR_ARTIFACT }}"
           fail-build: true
@@ -33,7 +33,7 @@ jobs:
           only-fixed: true
 
       - name: Upload Results
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: results.sarif
           path: ${{ steps.scan.outputs.sarif }}
